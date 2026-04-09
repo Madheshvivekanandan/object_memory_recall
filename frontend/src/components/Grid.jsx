@@ -1,0 +1,43 @@
+import React from 'react';
+import GridCell from './GridCell';
+import './Game.css';
+
+export default function Grid({ rows, cols, phase, originalGrid, userPlacements, onDrop }) {
+  // Generate grid columns based on cols
+  const gridStyle = {
+    display: 'grid',
+    gridTemplateColumns: `repeat(${cols}, 1fr)`,
+    gap: '10px',
+    padding: '20px',
+  };
+
+  const cells = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      let imageToDisplay = null;
+      if (phase === 'memorize') {
+        imageToDisplay = originalGrid[r][c];
+      } else if (phase === 'play' || phase === 'results') {
+        imageToDisplay = userPlacements[r] && userPlacements[r][c];
+      }
+
+      cells.push(
+        <GridCell 
+          key={`${r}-${c}`} 
+          row={r} 
+          col={c} 
+          phase={phase}
+          image={imageToDisplay} 
+          expectedImage={originalGrid[r][c]}
+          onDrop={onDrop} 
+        />
+      );
+    }
+  }
+
+  return (
+    <div className="grid-container glass-panel animate-fade-in" style={gridStyle}>
+      {cells}
+    </div>
+  );
+}

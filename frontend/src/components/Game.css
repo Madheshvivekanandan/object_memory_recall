@@ -1,0 +1,313 @@
+.game-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 2rem;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  text-align: center;
+  background: linear-gradient(135deg, #a78bfa, #fbcfe8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.difficulty-container {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cards-wrapper {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.difficulty-card {
+  padding: 2rem;
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+}
+
+.difficulty-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(139, 92, 246, 0.2);
+  border-color: rgba(139, 92, 246, 0.4);
+}
+
+.difficulty-card h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-main);
+}
+
+.card-details {
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.card-details p {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--glass-border);
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.card-details p span {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.start-btn {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* Timer styles */
+.timer-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 1rem;
+}
+
+.timer-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent-color) var(--percentage), transparent 0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 1s linear;
+}
+
+.timer-inside {
+  width: 90px;
+  height: 90px;
+  background: var(--bg-gradient-start);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.time-text {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.time-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Grid styles */
+.grid-container {
+  margin: 0 auto;
+}
+
+.grid-cell {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: border 0.2s, background 0.2s;
+  overflow: hidden;
+}
+
+.cell-image {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  pointer-events: none; /* Prevents issues with draggable */
+}
+
+.cell-hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(139, 92, 246, 0.2);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.cell-correct {
+  border-color: var(--success) !important;
+  background: rgba(16, 185, 129, 0.1);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+}
+
+.cell-incorrect {
+  border-color: var(--error) !important;
+  background: rgba(239, 68, 68, 0.1);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+}
+
+.image-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  overflow-y: auto;
+  max-height: 350px;
+  min-height: 120px;
+  width: 100%;
+  max-width: 800px;
+  align-items: center;
+}
+
+.tray-image-wrapper {
+  flex-shrink: 0;
+  width: 70px;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s;
+}
+
+.tray-image-wrapper img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.tray-image-wrapper:hover {
+  transform: scale(1.1);
+  border-color: var(--accent-hover);
+}
+
+.empty-tray-message {
+  width: 100%;
+  text-align: center;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Overlay & Results */
+.overlay-container {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.results-modal {
+  padding: 3rem;
+  width: 90%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.score-board {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.score-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+}
+
+.score-label {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.score-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--accent-color);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+
+.modal-actions button {
+  flex: 1;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--text-main);
+}
+
+/* Header UI */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 800px;
+  padding: 1rem 2rem;
+  align-items: center;
+}
+
+.game-status-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--accent-color);
+}

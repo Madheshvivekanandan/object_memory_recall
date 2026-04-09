@@ -1,0 +1,32 @@
+# Node.js
+node_modules/
+dist/
+npm-debug.log
+yarn-error.log
+
+# Frontend (Vite)
+frontend/dist/
+frontend/node_modules/
+.env
+.env.local
+
+# Python / FastAPI
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+env.bak/
+venv.bak/
+
+# Environment Variables
+.env
+
+# MacOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
