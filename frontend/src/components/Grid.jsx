@@ -2,7 +2,7 @@ import React from 'react';
 import GridCell from './GridCell';
 import './Game.css';
 
-export default function Grid({ rows, cols, phase, originalGrid, userPlacements, onDrop }) {
+export default function Grid({ rows, cols, phase, originalGrid, userPlacements, onDrop, showCorrectAnswers }) {
   // Generate grid columns based on cols
   const gridStyle = {
     display: 'grid',
@@ -18,7 +18,7 @@ export default function Grid({ rows, cols, phase, originalGrid, userPlacements, 
       let imageToDisplay = null;
       if (phase === 'memorize') {
         imageToDisplay = originalGrid[r][c];
-      } else if (phase === 'play' || phase === 'results') {
+      } else if (phase === 'play' || phase === 'review' || phase === 'results') {
         imageToDisplay = userPlacements[r] && userPlacements[r][c];
       }
 
@@ -31,14 +31,19 @@ export default function Grid({ rows, cols, phase, originalGrid, userPlacements, 
           phase={phase}
           image={imageToDisplay} 
           expectedImage={originalGrid[r][c]}
-          onDrop={onDrop} 
+          onDrop={onDrop}
+          showCorrectAnswers={showCorrectAnswers}
         />
       );
     }
   }
 
   return (
-    <div key={phase} className="grid-container glass-panel animate-scale-in grid-container--flip" style={gridStyle}>
+    <div
+      key={phase === 'memorize' ? 'memorize' : 'play-review-results'}
+      className="grid-container glass-panel animate-scale-in grid-container--flip"
+      style={gridStyle}
+    >
       {cells}
     </div>
   );

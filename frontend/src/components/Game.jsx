@@ -13,7 +13,7 @@ const CONFIG = {
 };
 
 export default function Game() {
-  const [phase, setPhase] = useState('setup'); // setup | memorize | play | results
+  const [phase, setPhase] = useState('setup'); // setup | memorize | play | review | results
   const [difficulty, setDifficulty] = useState(null);
   const [availableImages, setAvailableImages] = useState([]);
   const [loadingError, setLoadingError] = useState(null);
@@ -22,7 +22,11 @@ export default function Game() {
   const [originalGrid, setOriginalGrid] = useState([]);
   const [userPlacements, setUserPlacements] = useState([]);
   const [trayImages, setTrayImages] = useState([]);
-  
+
+  // Review phase state
+  const [showCorrectAnswers, setShowCorrectAnswers] = useState(false);
+  const [reviewingGrid, setReviewingGrid] = useState(false);
+
   // Results
   const [score, setScore] = useState(0);
   const [maxScore, setMaxScore] = useState(0);
@@ -95,6 +99,8 @@ export default function Game() {
 
     setDifficulty(selectedDiff);
     setMaxScore(conf.rows * conf.cols * 20);
+    setShowCorrectAnswers(false);
+    setReviewingGrid(false);
     setPhase('memorize');
   };
 
@@ -165,7 +171,17 @@ export default function Game() {
     }
 
     setScore(currentScore);
-    setPhase('results');
+    setShowCorrectAnswers(false);
+    setReviewingGrid(false);
+    setPhase('review');
+
+    const totalCells = conf.rows * conf.cols;
+    // Phase 1: staggered cell flip reveal (80ms per cell + 500ms buffer)
+    const revealDuration = totalCells * 80 + 500;
+    // Phase 2: swap wrong cells to show correct answers (800ms after reveal)
+    setTimeout(() => setShowCorrectAnswers(true), revealDuration + 800);
+    // Phase 3: show results overlay (1200ms after correct answers shown)
+    setTimeout(() => setPhase('results'), revealDuration + 800 + 1200);
   };
 
   if (loadingError) {
@@ -190,6 +206,7 @@ export default function Game() {
           <div className="game-status-text">
             {phase === 'memorize' && 'Memorize the grid!'}
             {phase === 'play' && 'Reconstruct the grid!'}
+            {phase === 'review' && (showCorrectAnswers ? 'Correct answers revealed!' : 'Checking your answers...')}
             {phase === 'results' && 'Results'}
           </div>
           {phase === 'play' && (
@@ -215,8 +232,8 @@ export default function Game() {
         </div>
       )}
 
-      {(phase === 'play' || phase === 'results') && (
-        <div key={phase} className="animate-scale-in" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2rem', width: '100%' }}>
+      {(phase === 'play' || phase === 'review' || phase === 'results') && (
+        <div key={phase === 'play' ? 'play' : 'review-results'} className="animate-scale-in" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2rem', width: '100%' }}>
           <Grid 
             rows={CONFIG[difficulty].rows} 
             cols={CONFIG[difficulty].cols} 
@@ -224,6 +241,7 @@ export default function Game() {
             originalGrid={originalGrid}
             userPlacements={userPlacements}
             onDrop={handleDrop}
+            showCorrectAnswers={showCorrectAnswers}
           />
           {phase === 'play' && <ImageTray images={trayImages} />}
         </div>
@@ -236,6 +254,8 @@ export default function Game() {
           timeTaken={timeTaken}
           onRetry={() => startGame(difficulty)}
           onNewGame={() => setPhase('setup')}
+          onReviewGrid={() => setReviewingGrid(true)}
+          reviewingGrid={reviewingGrid}
         />
       )}
     </div>
