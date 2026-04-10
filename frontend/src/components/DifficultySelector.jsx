@@ -14,10 +14,11 @@ export default function DifficultySelector({ onSelect }) {
       <p className="subtitle">Select your difficulty to start</p>
       
       <div className="cards-wrapper">
-        {difficulties.map((diff) => (
+        {difficulties.map((diff, i) => (
           <div 
             key={diff.level} 
             className="difficulty-card glass-panel"
+            style={{ '--i': i }}
             onClick={() => onSelect(diff.level.toLowerCase())}
           >
             <h2>{diff.level}</h2>

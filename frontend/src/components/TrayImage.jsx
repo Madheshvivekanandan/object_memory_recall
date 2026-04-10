@@ -15,7 +15,7 @@ export default function TrayImage({ image }) {
     <div 
       ref={drag} 
       className={`tray-image-wrapper ${isDragging ? 'dragging' : ''}`}
-      style={{ opacity: isDragging ? 0.4 : 1, cursor: 'grab' }}
+      style={{ opacity: isDragging ? 0.5 : 1 }}
     >
       <img src={image.url} alt="draggable object" draggable={false} />
     </div>

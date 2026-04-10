@@ -14,6 +14,7 @@ export default function Grid({ rows, cols, phase, originalGrid, userPlacements, 
   const cells = [];
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
+      const cellIndex = r * cols + c;
       let imageToDisplay = null;
       if (phase === 'memorize') {
         imageToDisplay = originalGrid[r][c];
@@ -26,6 +27,7 @@ export default function Grid({ rows, cols, phase, originalGrid, userPlacements, 
           key={`${r}-${c}`} 
           row={r} 
           col={c} 
+          cellIndex={cellIndex}
           phase={phase}
           image={imageToDisplay} 
           expectedImage={originalGrid[r][c]}
@@ -36,7 +38,7 @@ export default function Grid({ rows, cols, phase, originalGrid, userPlacements, 
   }
 
   return (
-    <div className="grid-container glass-panel animate-fade-in" style={gridStyle}>
+    <div key={phase} className="grid-container glass-panel animate-scale-in grid-container--flip" style={gridStyle}>
       {cells}
     </div>
   );

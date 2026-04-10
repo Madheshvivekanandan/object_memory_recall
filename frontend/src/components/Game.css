@@ -48,6 +48,9 @@
   align-items: center;
   cursor: pointer;
   transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+  /* Staggered entrance — uses --i set inline in DifficultySelector */
+  opacity: 0;
+  animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 150ms) forwards;
 }
 
 .difficulty-card:hover {
@@ -130,9 +133,38 @@
   color: var(--text-muted);
 }
 
+/* Timer urgency: last 3 seconds */
+@keyframes urgentPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);  transform: scale(1); }
+  50%       { box-shadow: 0 0 28px rgba(239, 68, 68, 0.85); transform: scale(1.06); }
+}
+
+.timer-urgent {
+  animation: urgentPulse 0.6s ease-in-out infinite;
+  border-color: rgba(239, 68, 68, 0.5) !important;
+}
+
+.timer-urgent .time-text {
+  color: #ef4444;
+}
+
 /* Grid styles */
 .grid-container {
   margin: 0 auto;
+}
+
+/* Subtle flip to signal phase change (memorize → play) */
+@keyframes gridReveal {
+  0%   { transform: rotateY(8deg) scale(0.96); opacity: 0.6; }
+  100% { transform: rotateY(0deg) scale(1);    opacity: 1; }
+}
+
+.grid-container {
+  perspective: 800px;
+}
+
+.grid-container--flip {
+  animation: gridReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .grid-cell {
@@ -144,8 +176,14 @@
   justify-content: center;
   align-items: center;
   position: relative;
-  transition: border 0.2s, background 0.2s;
+  transition: border 0.2s, background 0.2s, transform 0.15s;
   overflow: hidden;
+}
+
+/* Staggered entrance for cells */
+.grid-cell--stagger {
+  opacity: 0;
+  animation: fadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms) both;
 }
 
 .cell-image {
@@ -153,6 +191,17 @@
   height: 90%;
   object-fit: contain;
   pointer-events: none; /* Prevents issues with draggable */
+}
+
+/* Pop-in animation when an image is dropped into a cell */
+@keyframes popIn {
+  0%   { transform: scale(0.4); opacity: 0; }
+  65%  { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1);    opacity: 1; }
+}
+
+.cell-image--pop {
+  animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .cell-hover-overlay {
@@ -163,16 +212,33 @@
   pointer-events: none;
 }
 
+/* Results: flash green for correct, shake red for incorrect */
+@keyframes flashCorrect {
+  0%   { box-shadow: 0 0 0px rgba(16,185,129,0);  background: rgba(0,0,0,0.2); }
+  30%  { box-shadow: 0 0 22px rgba(16,185,129,0.7); background: rgba(16,185,129,0.25); }
+  70%  { box-shadow: 0 0 14px rgba(16,185,129,0.4); background: rgba(16,185,129,0.15); }
+  100% { box-shadow: 0 0 10px rgba(16,185,129,0.3); background: rgba(16,185,129,0.1); }
+}
+
+@keyframes shakeIncorrect {
+  0%, 100% { transform: translateX(0); }
+  18%       { transform: translateX(-5px); }
+  36%       { transform: translateX(5px); }
+  54%       { transform: translateX(-4px); }
+  72%       { transform: translateX(4px); }
+  88%       { transform: translateX(-2px); }
+}
+
 .cell-correct {
   border-color: var(--success) !important;
-  background: rgba(16, 185, 129, 0.1);
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+  animation: flashCorrect 0.7s ease-out forwards;
 }
 
 .cell-incorrect {
   border-color: var(--error) !important;
   background: rgba(239, 68, 68, 0.1);
   box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+  animation: shakeIncorrect 0.5s ease-out forwards;
 }
 
 .image-tray {
@@ -199,7 +265,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: transform 0.2s;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s, border-color 0.2s;
+  cursor: grab;
 }
 
 .tray-image-wrapper img {
@@ -210,15 +277,34 @@
 }
 
 .tray-image-wrapper:hover {
-  transform: scale(1.1);
+  transform: scale(1.12) translateY(-3px);
   border-color: var(--accent-hover);
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+}
+
+.tray-image-wrapper.dragging {
+  transform: scale(1.18) rotate(-3deg);
+  box-shadow: 0 14px 30px rgba(139, 92, 246, 0.5);
+  border-color: var(--accent-color);
+  cursor: grabbing;
+  z-index: 100;
+}
+
+/* Bounce in for milestones */
+@keyframes bounceIn {
+  0%   { transform: scale(0.5);  opacity: 0; }
+  55%  { transform: scale(1.1);  opacity: 1; }
+  75%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
 }
 
 .empty-tray-message {
   width: 100%;
   text-align: center;
-  color: var(--text-muted);
-  font-style: italic;
+  color: var(--accent-hover);
+  font-weight: 600;
+  font-size: 1.1rem;
+  animation: bounceIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Overlay & Results */
@@ -310,4 +396,23 @@
   font-size: 1.5rem;
   font-weight: 600;
   color: var(--accent-color);
+}
+
+/* ─── Accessibility: respect reduced-motion preference ─────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .difficulty-card,
+  .grid-cell--stagger,
+  .cell-image--pop,
+  .cell-correct,
+  .cell-incorrect,
+  .timer-urgent,
+  .grid-container--flip,
+  .empty-tray-message,
+  .animate-scale-in,
+  .animate-slide-up {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

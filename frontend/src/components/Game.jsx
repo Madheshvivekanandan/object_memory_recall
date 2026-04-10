@@ -186,7 +186,7 @@ export default function Game() {
       )}
 
       {phase !== 'setup' && difficulty && (
-        <div className="game-header animate-fade-in">
+        <div className="game-header animate-slide-up">
           <div className="game-status-text">
             {phase === 'memorize' && 'Memorize the grid!'}
             {phase === 'play' && 'Reconstruct the grid!'}
@@ -199,7 +199,7 @@ export default function Game() {
       )}
 
       {phase === 'memorize' && (
-        <div className="animate-fade-in" style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
+        <div className="animate-scale-in" style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
           <Grid 
             rows={CONFIG[difficulty].rows} 
             cols={CONFIG[difficulty].cols} 
@@ -216,7 +216,7 @@ export default function Game() {
       )}
 
       {(phase === 'play' || phase === 'results') && (
-        <>
+        <div key={phase} className="animate-scale-in" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2rem', width: '100%' }}>
           <Grid 
             rows={CONFIG[difficulty].rows} 
             cols={CONFIG[difficulty].cols} 
@@ -226,7 +226,7 @@ export default function Game() {
             onDrop={handleDrop}
           />
           {phase === 'play' && <ImageTray images={trayImages} />}
-        </>
+        </div>
       )}
 
       {phase === 'results' && (

@@ -24,9 +24,10 @@ export default function Timer({ duration, onComplete, isRunning }) {
   }, [isRunning, timeLeft, onComplete]);
 
   const percentage = (timeLeft / duration) * 100;
+  const isUrgent = timeLeft <= 3 && timeLeft > 0;
 
   return (
-    <div className="timer-container glass-panel">
+    <div className={`timer-container glass-panel${isUrgent ? ' timer-urgent' : ''}`}>
       <div className="timer-circle" style={{ '--percentage': `${percentage}%` }}>
         <div className="timer-inside">
           <span className="time-text">{timeLeft}</span>

@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { useDrop } from 'react-dnd';
 
-export default function GridCell({ row, col, image, expectedImage, phase, onDrop }) {
+export default function GridCell({ row, col, cellIndex, image, expectedImage, phase, onDrop }) {
   const [{ isOver, canDrop }, drop] = useDrop({
     accept: 'IMAGE',
     drop: (item) => onDrop(item.id, row, col),
@@ -27,18 +27,34 @@ export default function GridCell({ row, col, image, expectedImage, phase, onDrop
     }
   }
 
+  const staggerDelay = `${(cellIndex ?? 0) * 40}ms`;
+
+  // Track when a new image is placed so we can fire the pop-in animation
+  const prevImageId = useRef(null);
+  const [popKey, setPopKey] = useState(0);
+  useEffect(() => {
+    if (image?.id && image.id !== prevImageId.current) {
+      setPopKey(k => k + 1);
+    }
+    prevImageId.current = image?.id ?? null;
+  }, [image?.id]);
+
+  // Stagger result animations so cells reveal one-by-one
+  const resultDelay = phase === 'results' ? `${(cellIndex ?? 0) * 60}ms` : '0ms';
+
   return (
     <div 
       ref={drop} 
-      className={`grid-cell ${resultClass}`}
-      style={{ border: borderStyle }}
+      className={`grid-cell grid-cell--stagger ${resultClass}`}
+      style={{ border: borderStyle, '--stagger-delay': staggerDelay, animationDelay: resultClass ? resultDelay : undefined }}
     >
       {image && (
         <img 
+          key={popKey}
           src={image.url} 
           alt="placed object" 
-          className="cell-image animate-fade-in" 
-          draggable={false} // don't allow html5 drag if we don't have react-dnd setup for placed items
+          className="cell-image cell-image--pop" 
+          draggable={false}
         />
       )}
       {isOver && <div className="cell-hover-overlay" />}
