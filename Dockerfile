@@ -24,10 +24,10 @@ COPY backend/ ./backend/
 RUN mkdir -p /app/images
 
 # Expose the API and UI port
-EXPOSE 3000
+EXPOSE 3005
 
 # Set working directory to backend to run uvicorn
 WORKDIR /app/backend
 
 # Command to run uvicorn
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "3000"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "3005"]

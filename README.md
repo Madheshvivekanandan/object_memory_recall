@@ -44,11 +44,11 @@ docker-compose up --build
 ```
 This multi-stage Docker build will:
 1. Build the React+Vite frontend.
-2. Spin up a lightweight Python API on Port 3000 that serves the static images, the frontend, and the API endpoints.
+2. Spin up a lightweight Python API on Port 3005 that serves the static images, the frontend, and the API endpoints.
 
 ### 3. Play!
 Open your browser and navigate to:
-[`http://localhost:3000`](http://localhost:3000)
+[`http://localhost:3005`](http://localhost:3005)
 
 ---
 
